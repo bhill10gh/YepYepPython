@@ -1,5 +1,5 @@
 @echo off
-title YepYepFlat - Build & Update
+title YepYepFlat - Build ^& Update
 
 echo ============================================
 echo  YepYepFlat - Build Windows Executable
@@ -21,12 +21,12 @@ if %ERRORLEVEL% equ 0 (
 
 :: ---- Check for PyInstaller ----
 echo [1/3] Checking dependencies...
-%PYTHON_CMD% -m PyInstaller --version >nul 2>nul
+"%PYTHON_CMD%" -m PyInstaller --version >nul 2>nul
 if %ERRORLEVEL% neq 0 (
     echo PyInstaller not found. Installing...
-    %PYTHON_CMD% -m pip install pyinstaller
+    "%PYTHON_CMD%" -m pip install pyinstaller
     if %ERRORLEVEL% neq 0 (
-        echo ERROR: Failed to install PyInstaller. Try: %PYTHON_CMD% -m pip install pyinstaller
+        echo ERROR: Failed to install PyInstaller. Try: "%PYTHON_CMD%" -m pip install pyinstaller
         pause
         exit /b 1
     )
@@ -36,7 +36,7 @@ echo.
 
 :: ---- Build the executable ----
 echo [2/3] Building executable...
-%PYTHON_CMD% -m PyInstaller --onefile --windowed --name %APP_NAME% --distpath %DIST_DIR% --icon yepyepicon.ico %MAIN_SCRIPT%
+"%PYTHON_CMD%" -m PyInstaller --onefile --windowed --name %APP_NAME% --distpath %DIST_DIR% --icon yepyepicon.ico %MAIN_SCRIPT%
 if %ERRORLEVEL% neq 0 (
     echo ERROR: PyInstaller build failed.
     pause
