@@ -20,6 +20,7 @@ import time
 import webbrowser
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
+from tkinterdnd2 import DND_FILES, TkinterDnD, COPY, REFUSE_DROP
 
 APP_NAME = "YepYepFlat"
 CONFIG_FILE = "config.json"
@@ -278,37 +279,50 @@ class YepYepApp:
         self._refresh_history_combo()
         self.append_status("Ready. Open a SQLite database file (or it will auto-open the last one).")
 
+        # Populate the db path entry with the last used database and auto-open if it exists
         last = self.config.get("last_database_path", "")
+        if last:
+            self.db_path_var.set(last)
         if last and os.path.isfile(last):
             self.open_db_path(last, announce=False)
 
     # ---------------------------------------------------------------- UI ----
     def _build_ui(self):
-        # ---- top bar: open db, table picker, AND/OR picker
+        # ---- top bar: db path input, browse, table picker, AND/OR picker
         top = ttk.Frame(self.root, padding=(10, 8))
         top.grid(row=0, column=0, sticky="ew")
         top.columnconfigure(3, weight=1)
 
-        self.open_btn = ttk.Button(top, text="Open Database...", command=self.choose_db)
-        self.open_btn.grid(row=0, column=0, padx=(0, 10))
+        # Database path input box with drag-and-drop support
+        ttk.Label(top, text="Database:").grid(row=0, column=0, padx=(0, 4))
+        self.db_path_var = tk.StringVar()
+        self.db_entry = ttk.Entry(top, textvariable=self.db_path_var, width=40)
+        self.db_entry.grid(row=0, column=1, sticky="ew", padx=(0, 4))
+        self.db_entry.bind("<Return>", self.open_db_from_entry)
+        # Enable drag-and-drop: only .db files are accepted
+        self.db_entry.drop_target_register(DND_FILES)
+        self.db_entry.dnd_bind("<<Drop>>", self.on_db_drop)
 
-        ttk.Label(top, text="Table:").grid(row=0, column=2, padx=(4, 4))
+        self.browse_btn = ttk.Button(top, text="Browse...", command=self.choose_db)
+        self.browse_btn.grid(row=0, column=2, padx=(4, 10))
+
+        ttk.Label(top, text="Table:").grid(row=0, column=3, padx=(4, 4))
         self.table_var = tk.StringVar()
         self.table_combo = ttk.Combobox(top, textvariable=self.table_var,
                                         state="readonly", width=28)
-        self.table_combo.grid(row=0, column=3, sticky="ew", padx=(0, 10))
+        self.table_combo.grid(row=0, column=4, sticky="ew", padx=(0, 10))
         self.table_combo.bind("<<ComboboxSelected>>", self.on_table_change)
 
-        ttk.Label(top, text="Combine fields with:").grid(row=0, column=4, padx=(4, 4))
+        ttk.Label(top, text="Combine fields with:").grid(row=0, column=5, padx=(4, 4))
         self.operator_var = tk.StringVar(value="AND")
         self.operator_combo = ttk.Combobox(top, textvariable=self.operator_var,
                                            state="readonly", width=6,
                                            values=("AND", "OR"))
-        self.operator_combo.grid(row=0, column=5, padx=(0, 4))
+        self.operator_combo.grid(row=0, column=6, padx=(0, 4))
 
         self.db_label_var = tk.StringVar(value="No database loaded")
         self.db_label = ttk.Label(top, textvariable=self.db_label_var, foreground="#555")
-        self.db_label.grid(row=1, column=0, columnspan=6, sticky="w", pady=(6, 0))
+        self.db_label.grid(row=1, column=0, columnspan=7, sticky="w", pady=(6, 0))
 
         # ---- fields panel (scrollable)
         fields_container = ttk.LabelFrame(self.root, text=" Field conditions - pick values per field ", padding=4)
@@ -398,7 +412,7 @@ class YepYepApp:
 
         # SQL text area
         self.sql_text = scrolledtext.ScrolledText(sql_frame, height=4, wrap="word",
-                                                  font="Consolas 9", state="normal")
+                                                    font="Consolas 9", state="normal")
         self.sql_text.grid(row=3, column=0, sticky="ew", padx=(0, 6))
 
         sql_btn_frame = ttk.Frame(sql_frame)
@@ -473,6 +487,7 @@ class YepYepApp:
 
     # ------------------------------------------------------------ database ----
     def choose_db(self):
+        """Open a file dialog to pick a database file."""
         initial = self.config.get("last_database_path", "")
         path = filedialog.askopenfilename(
             title="Open SQLite Database",
@@ -481,7 +496,42 @@ class YepYepApp:
             filetypes=[("SQLite database", "*.db *.sqlite *.sqlite3"), ("All files", "*.*")],
         )
         if path:
+            self.db_path_var.set(path)
             self.open_db_path(path, announce=True)
+
+    def open_db_from_entry(self, event=None):
+        """Open the database from the path typed/pasted in the entry box."""
+        path = self.db_path_var.get().strip()
+        if not path:
+            return
+        if not os.path.isfile(path):
+            messagebox.showerror("Open Database", f"File not found:\n{path}")
+            return
+        self.open_db_path(path, announce=True)
+
+    def on_db_drop(self, event):
+        """Handle drag-and-drop onto the database path entry. Only .db files are accepted."""
+        raw = event.data.strip()
+        # tkinterdnd2 on Windows wraps paths containing spaces in curly braces
+        if raw.startswith("{") and raw.endswith("}"):
+            raw = raw[1:-1]
+        # If multiple files were dropped, only consider the first one
+        if "} {" in raw:
+            raw = raw.split("} {")[0]
+
+        path = raw
+        if not path.lower().endswith(".db"):
+            self.append_status(
+                f"Only .db files are allowed. Dropped file was: {os.path.basename(path)}"
+            )
+            return REFUSE_DROP
+        if not os.path.isfile(path):
+            self.append_status(f"File not found: {path}")
+            return REFUSE_DROP
+
+        self.db_path_var.set(path)
+        self.open_db_path(path, announce=True)
+        return COPY
 
     def open_db_path(self, path, announce=True):
         try:
@@ -500,6 +550,7 @@ class YepYepApp:
         self.db_path = path
         self.config["last_database_path"] = path
         save_config(self.config)
+        self.db_path_var.set(path)
         self.db_label_var.set(f"Database: {path}")
 
         self.load_tables()
@@ -831,7 +882,7 @@ class YepYepApp:
 
 
 def main():
-    root = tk.Tk()
+    root = TkinterDnD.Tk()
     app = YepYepApp(root)
     root.protocol("WM_DELETE_WINDOW", app.on_close)
     root.mainloop()

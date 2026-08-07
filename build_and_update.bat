@@ -19,7 +19,7 @@ if %ERRORLEVEL% equ 0 (
     for /f "delims=" %%i in ('py -3.13 -c "import sys; print(sys.executable)"') do set PYTHON_CMD=%%i
 )
 
-:: ---- Check for PyInstaller ----
+:: ---- Check for PyInstaller and tkinterdnd2 ----
 echo [1/3] Checking dependencies...
 "%PYTHON_CMD%" -m PyInstaller --version >nul 2>nul
 if %ERRORLEVEL% neq 0 (
@@ -32,11 +32,22 @@ if %ERRORLEVEL% neq 0 (
     )
 )
 echo     PyInstaller found.
+"%PYTHON_CMD%" -c "import tkinterdnd2" >nul 2>nul
+if %ERRORLEVEL% neq 0 (
+    echo tkinterdnd2 not found. Installing...
+    "%PYTHON_CMD%" -m pip install tkinterdnd2
+    if %ERRORLEVEL% neq 0 (
+        echo ERROR: Failed to install tkinterdnd2. Try: "%PYTHON_CMD%" -m pip install tkinterdnd2
+        pause
+        exit /b 1
+    )
+)
+echo     tkinterdnd2 found.
 echo.
 
 :: ---- Build the executable ----
 echo [2/3] Building executable...
-"%PYTHON_CMD%" -m PyInstaller --onefile --windowed --name %APP_NAME% --distpath %DIST_DIR% --icon yepyepicon.ico %MAIN_SCRIPT%
+"%PYTHON_CMD%" -m PyInstaller --onefile --windowed --name %APP_NAME% --distpath %DIST_DIR% --icon yepyepicon.ico --collect-data tkinterdnd2 %MAIN_SCRIPT%
 if %ERRORLEVEL% neq 0 (
     echo ERROR: PyInstaller build failed.
     pause

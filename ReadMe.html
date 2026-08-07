@@ -178,7 +178,8 @@
         <div class="tip">
             <strong>Key features:</strong>
             <ul>
-                <li>Open any <span class="inline">.db</span> / <span class="inline">.sqlite</span> / <span class="inline">.sqlite3</span> file</li>
+                <li>Database path input box with Browse button, remembers last used file</li>
+                <li>Drag-and-drop support — only <span class="inline">.db</span> files are accepted</li>
                 <li>Pick a table or view from a dropdown</li>
                 <li>Per-column dropdowns of all distinct values — add/remove filters with no duplicates</li>
                 <li>Choose match type per field: <strong>Equals</strong>, <strong>Contains</strong>, <strong>Begins with</strong>, <strong>Ends with</strong></li>
@@ -203,7 +204,7 @@
         <div class="step">
             <div class="step-num">2</div>
             <div class="step-body">
-                <p><strong>Open a database</strong> — click <span class="inline">Open Database...</span> and choose your SQLite file. The app remembers the last database and opens it automatically on startup.</p>
+                <p><strong>Open a database</strong> — type or paste a path in the <span class="inline">Database</span> input box, click <span class="inline">Browse...</span> to pick a file, or drag and drop a <span class="inline">.db</span> file onto the input box. The app remembers the last database and opens it automatically on startup.</p>
             </div>
         </div>
         <div class="step">
@@ -370,7 +371,7 @@
             <tr>
                 <td><code>last_database_path</code></td>
                 <td>(empty)</td>
-                <td>Database file auto-opened on startup.</td>
+                <td>Database file path shown in the input box and auto-opened on startup.</td>
             </tr>
             <tr>
                 <td><code>chrome_path</code></td>
@@ -409,7 +410,7 @@
         <p>This script:</p>
         <ol style="padding-left:22px;">
             <li>Checks for Python 3.13 (required for proper Tcl/Tk bundling)</li>
-            <li>Checks for PyInstaller and installs it if missing</li>
+            <li>Checks for PyInstaller and tkinterdnd2, installing them if missing</li>
             <li>Builds <span class="inline">YepYepFlat.exe</span> into the <span class="inline">dist</span> folder</li>
             <li>Copies <span class="inline">config.json</span> next to the executable</li>
         </ol>
@@ -424,7 +425,11 @@
     <!-- ============ RUN FROM SOURCE ============ -->
     <div class="card">
         <h2>Running from Source (Developer)</h2>
-        <p>If you have Python installed, you can run the app without building:</p>
+        <p>If you have Python installed, you can run the app without building. The <span class="inline">tkinterdnd2</span> package is required for drag-and-drop support — install it first if you haven't already:</p>
+        <div class="command-block">
+            pip install tkinterdnd2
+        </div>
+        <p>Then launch:</p>
         <div class="command-block">
             run.bat
         </div>
