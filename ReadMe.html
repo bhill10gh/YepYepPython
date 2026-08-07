@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YepYepFlat - User Guide</title>
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --success: #16a34a;
+        --warning: #d97706;
+        --code-bg: #0f172a;
+        --code-text: #e2e8f0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        padding: 40px 20px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #fff;
+        border-radius: 12px;
+        padding: 40px;
+        margin-bottom: 32px;
+        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    header p { opacity: 0.9; font-size: 1.05rem; }
+    .badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-top: 12px;
+    }
+    .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h2 {
+        font-size: 1.4rem;
+        color: var(--primary-dark);
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; margin: 16px 0 8px; color: var(--text); }
+    ul { padding-left: 22px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    code {
+        background: var(--code-bg);
+        color: var(--code-text);
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+    .inline {
+        background: #eef2ff;
+        color: var(--primary-dark);
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-family: 'Consolas', monospace;
+        font-size: 0.9em;
+    }
+    .step {
+        display: flex;
+        gap: 16px;
+        margin: 14px 0;
+        align-items: flex-start;
+    }
+    .step-num {
+        background: var(--primary);
+        color: #fff;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+    }
+    .step-body { flex: 1; }
+    .step-body p { margin-bottom: 6px; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 0.95rem;
+    }
+    th, td {
+        border: 1px solid var(--border);
+        padding: 10px 14px;
+        text-align: left;
+    }
+    th { background: #f1f5f9; color: var(--primary-dark); }
+    tr:nth-child(even) { background: #f8fafc; }
+    .note {
+        background: #fffbeb;
+        border-left: 4px solid var(--warning);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        margin: 16px 0;
+    }
+    .tip {
+        background: #f0fdf4;
+        border-left: 4px solid var(--success);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        margin: 16px 0;
+    }
+    .command-block {
+        background: var(--code-bg);
+        color: var(--code-text);
+        border-radius: 8px;
+        padding: 16px 20px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        margin: 12px 0;
+    }
+    .file-tree {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 24px;
+        font-family: 'Consolas', monospace;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        margin: 12px 0;
+    }
+    footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+        header { padding: 24px; }
+        header h1 { font-size: 1.6rem; }
+        .card { padding: 20px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>📁 YepYepFlat</h1>
+        <p>SQLite Query Tool — Browse, filter, and open result rows in your browser.</p>
+        <span class="badge">Windows Desktop Application</span>
+    </header>
+
+    <!-- ============ OVERVIEW ============ -->
+    <div class="card">
+        <h2>Overview</h2>
+        <p>YepYepFlat is a Windows desktop application that lets you connect to any SQLite database file, visually build filter conditions, and view results in a table. Select one or more result rows to open their URLs in new Chrome browser tabs.</p>
+        <div class="tip">
+            <strong>Key features:</strong>
+            <ul>
+                <li>Open any <span class="inline">.db</span> / <span class="inline">.sqlite</span> / <span class="inline">.sqlite3</span> file</li>
+                <li>Pick a table or view from a dropdown</li>
+                <li>Per-column dropdowns of all distinct values — add/remove filters with no duplicates</li>
+                <li>Choose match type per field: <strong>Equals</strong>, <strong>Contains</strong>, <strong>Begins with</strong>, <strong>Ends with</strong></li>
+                <li>Combine field conditions with <strong>AND</strong> or <strong>OR</strong></li>
+                <li>Sortable results table with multi-row selection</li>
+                <li>Open selected rows as new Chrome <strong>incognito</strong> tabs (max tabs configurable)</li>
+                <li>SQL Editor with raw SQL execution, history, column/keyword dropdowns</li>
+                <li>Live status panel showing row counts, timings, and the generated SQL</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============ GETTING STARTED ============ -->
+    <div class="card">
+        <h2>Getting Started</h2>
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+                <p><strong>Run the app</strong> by double-clicking <span class="inline">YepYepFlat.exe</span> inside the <span class="inline">dist</span> folder, or use <span class="inline">run.bat</span> to launch from source.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+                <p><strong>Open a database</strong> — click <span class="inline">Open Database...</span> and choose your SQLite file. The app remembers the last database and opens it automatically on startup.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+                <p><strong>Pick a table</strong> — use the <span class="inline">Table</span> dropdown to select the table or view you want to query. The field filter panel updates automatically.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BUILDING FILTERS ============ -->
+    <div class="card">
+        <h2>Building Filters</h2>
+        <p>Each column in the selected table gets its own panel with a dropdown and a listbox.</p>
+
+        <h3>Adding a value to the filter</h3>
+        <div class="step">
+            <div class="step-num"><span style="color:#fff">+</span></div>
+            <div class="step-body">
+                <p>Click the dropdown to see all distinct values for that column. Select a value, then click <span class="inline">Add</span> (or press <span class="inline">Enter</span>). The value appears in the listbox below.</p>
+                <p><strong>Duplicates are not allowed</strong> — adding the same value twice shows a status message and is ignored.</p>
+            </div>
+        </div>
+
+        <h3>Removing a value</h3>
+        <div class="step">
+            <div class="step-num"><span style="color:#fff">−</span></div>
+            <div class="step-body">
+                <p>Select a value (or multiple values with <span class="inline">Ctrl</span>/<span class="inline">Shift</span>) in the listbox, then click <span class="inline">Remove</span>.</p>
+            </div>
+        </div>
+
+        <h3>Match type</h3>
+        <p>Each field panel has a <span class="inline">match type</span> dropdown (defaults to <strong>Equals</strong>). Choose how the selected values should match against the column:</p>
+        <ul>
+            <li><strong>Equals</strong> — <code>column = 'value'</code></li>
+            <li><strong>Contains</strong> — <code>column LIKE '%value%'</code></li>
+            <li><strong>Begins with</strong> — <code>column LIKE 'value%'</code></li>
+            <li><strong>Ends with</strong> — <code>column LIKE '%value'</code></li>
+        </ul>
+        <div class="note">
+            <strong>Note:</strong> The match type applies to all values in that field's listbox. Multiple values within a single field are always combined with <strong>OR</strong>.
+        </div>
+
+        <h3>Combining fields</h3>
+        <p>Use the <span class="inline">Combine fields with</span> dropdown in the top bar to choose how the selected fields are joined:</p>
+        <ul>
+            <li><strong>AND</strong> — all selected conditions must be true</li>
+            <li><strong>OR</strong> — any selected condition being true matches</li>
+        </ul>
+        <div class="note">
+            <strong>Note:</strong> Multiple values within a single field are always combined with <strong>OR</strong> (e.g., selecting <em>Asian</em> and <em>Latina</em> gives <code>Ethnicity = 'Asian' OR Ethnicity = 'Latina'</code>).
+        </div>
+
+        <h3>Clearing filters</h3>
+        <p>Click <span class="inline">Clear All Filters</span> to remove every selected value from all fields at once.</p>
+    </div>
+
+    <!-- ============ RUNNING QUERIES ============ -->
+    <div class="card">
+        <h2>Running Queries & Viewing Results</h2>
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+                <p>Set up your field filters as described above (optional — running without filters returns all rows).</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+                <p>Click <span class="inline">Get Results</span>. The results appear in a table with column names as headers.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+                <p><strong>Sort</strong> by clicking any column header. Click again to reverse the order.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+                <p><strong>Select rows</strong> by clicking — hold <span class="inline">Ctrl</span> or <span class="inline">Shift</span> to select multiple rows.</p>
+            </div>
+        </div>
+        <p>The green summary text above the table shows <strong>how many rows were returned</strong> and the query time. The status panel below shows the full SQL statement and any errors.</p>
+    </div>
+
+    <!-- ============ OPENING IN CHROME ============ -->
+    <div class="card">
+        <h2>Opening Selected Rows in Chrome</h2>
+        <ol style="padding-left:22px;">
+            <li>Run a query that includes a <span class="inline">Url</span> column (the "Open Selected in Chrome" button is enabled automatically when a <span class="inline">Url</span> column is present).</li>
+            <li>Select one or more rows in the results table using <span class="inline">Ctrl</span>/<span class="inline">Shift</span>+click.</li>
+            <li>Set your desired <span class="inline">Max tabs</span> value in the spinner.</li>
+            <li>Click <span class="inline">Open Selected in Chrome</span>.</li>
+        </ol>
+        <p>Each selected row's URL opens in a <strong>new Chrome incognito window</strong>. Rows without an <span class="inline">http://</span> or <span class="inline">https://</span> URL are skipped and reported in the status panel.</p>
+        <div class="note">
+            <strong>Max tabs:</strong> The spinner lets you set how many tabs to open at once, but it is capped by the <span class="inline">absolute_max_tabs</span> value in <span class="inline">config.json</span>. This hard limit cannot be exceeded from the UI.
+        </div>
+    </div>
+
+    <!-- ============ SQL EDITOR ============ -->
+    <div class="card">
+        <h2>SQL Editor</h2>
+        <p>Below the action bar is a <strong>SQL Editor</strong> where you can write and execute raw SQL queries directly against the open database.</p>
+
+        <h3>Writing SQL</h3>
+        <p>Type or paste any valid SQL into the text area. The editor supports multi-line input and word wrapping.</p>
+
+        <h3>Executing SQL</h3>
+        <p>Click <span class="inline">Execute SQL</span> to run the query. <strong>SELECT</strong> queries display results in the table below. <strong>INSERT</strong>, <strong>UPDATE</strong>, <strong>DELETE</strong>, and DDL statements are executed and committed, with the affected row count shown in the status panel.</p>
+
+        <h3>Column names dropdown</h3>
+        <p>A dropdown above the editor contains hardcoded column names from the <span class="inline">vw_Url_Actors_List</span> view: <span class="inline">vw_Url_Actors_List</span>, <span class="inline">Ethnicity</span>, <span class="inline">Url</span>, <span class="inline">Actor</span>. Select a column and click <span class="inline">Inject</span> to insert it at the cursor position. Spaces are automatically added around the injected text if there is text before or after the cursor.</p>
+
+        <h3>SQL keywords dropdown</h3>
+        <p>A dropdown with common SQL keywords: <span class="inline">Select</span>, <span class="inline">From</span>, <span class="inline">Where</span>, <span class="inline">Delete</span>, <span class="inline">Insert</span>, <span class="inline">Update</span>, <span class="inline">and</span>, <span class="inline">or</span>, <span class="inline">like</span>, <span class="inline">null</span>, <span class="inline">not</span>, <span class="inline">=</span>, <span class="inline">'</span>, <span class="inline">(</span>, <span class="inline">)</span>, <span class="inline">%</span>. Select a keyword and click <span class="inline">Inject</span> to insert it at the cursor position with automatic spacing.</p>
+
+        <h3>Clearing the editor</h3>
+        <p>Click <span class="inline">Clear</span> to empty the SQL text area.</p>
+    </div>
+
+    <!-- ============ SQL HISTORY ============ -->
+    <div class="card">
+        <h2>SQL History</h2>
+        <p>Every successfully executed SQL statement is automatically saved to a history file at <span class="inline">%APPDATA%\YepYepFlat\sql_history.json</span>. The JSON object uses a timestamp as the ID.</p>
+
+        <h3>Viewing history</h3>
+        <p>The <span class="inline">History</span> dropdown above the SQL editor lists all saved queries (newest first, truncated to 60 characters). Each entry shows the timestamp and a preview of the SQL.</p>
+
+        <h3>Loading a history entry</h3>
+        <p>Select an entry from the dropdown and click <span class="inline">Load</span> to populate the SQL editor with that query. You can also just click the dropdown — selecting an entry automatically loads it.</p>
+
+        <h3>Clearing history</h3>
+        <p>Click <span class="inline">Clear History</span> to remove all saved SQL history. A confirmation popup appears before deletion — this action cannot be undone.</p>
+
+        <div class="note">
+            <strong>Note:</strong> Only SQL executed via the <span class="inline">Execute SQL</span> button is saved to history. Queries run through the field filter builder (<span class="inline">Get Results</span>) are not recorded. Failed queries are also not saved.
+        </div>
+    </div>
+
+    <!-- ============ CONFIG ============ -->
+    <div class="card">
+        <h2>Configuration File (<span style="font-family:Consolas">config.json</span>)</h2>
+        <p>The app reads <span class="inline">config.json</span> from its own folder. It is created automatically on first run if missing.</p>
+        <table>
+            <tr>
+                <th>Setting</th>
+                <th>Default</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><code>absolute_max_tabs</code></td>
+                <td>20</td>
+                <td>Hard cap on tabs opened at once. Cannot be exceeded from the UI.</td>
+            </tr>
+            <tr>
+                <td><code>default_max_tabs</code></td>
+                <td>10</td>
+                <td>Initial value of the "Max tabs" spinner.</td>
+            </tr>
+            <tr>
+                <td><code>last_database_path</code></td>
+                <td>(empty)</td>
+                <td>Database file auto-opened on startup.</td>
+            </tr>
+            <tr>
+                <td><code>chrome_path</code></td>
+                <td>(empty)</td>
+                <td>Optional full path to <code>chrome.exe</code>. When blank, Chrome is auto-detected.</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ============ FILES ============ -->
+    <div class="card">
+        <h2>Project Files</h2>
+        <div class="file-tree">
+            📁 YepYepFlat/
+            ├── <strong>app.py</strong>                → Main application source code
+            ├── <strong>config.json</strong>           → Configuration file
+            ├── <strong>yepyepicon.jpg</strong>        → App icon source image
+            ├── <strong>yepyepicon.ico</strong>        → App icon (embedded in exe)
+            ├── <strong>run.bat</strong>               → Launch from source (requires Python 3.13)
+            ├── <strong>build_and_update.bat</strong>  → Rebuild the executable
+            ├── <strong>ReadMe.html</strong>           → This guide
+            └── 📁 dist/
+                ├── <strong>YepYepFlat.exe</strong>    → Standalone Windows executable
+                └── <strong>config.json</strong>       → Config copied alongside the exe
+        </div>
+    </div>
+
+    <!-- ============ BUILD & UPDATE ============ -->
+    <div class="card">
+        <h2>Building & Updating the Executable</h2>
+        <p>Whenever you make changes to <span class="inline">app.py</span>, rebuild the executable:</p>
+        <div class="command-block">
+            # Double-click, or run from the command line:
+            build_and_update.bat
+        </div>
+        <p>This script:</p>
+        <ol style="padding-left:22px;">
+            <li>Checks for Python 3.13 (required for proper Tcl/Tk bundling)</li>
+            <li>Checks for PyInstaller and installs it if missing</li>
+            <li>Builds <span class="inline">YepYepFlat.exe</span> into the <span class="inline">dist</span> folder</li>
+            <li>Copies <span class="inline">config.json</span> next to the executable</li>
+        </ol>
+        <div class="tip">
+            <strong>Important:</strong> The Python 3.14 Microsoft Store build bundles Tcl/Tk inside a virtual filesystem which PyInstaller cannot handle. Use <strong>Python 3.13</strong> (from python.org) when building the executable.
+        </div>
+        <div class="tip">
+            <strong>Tip:</strong> The executable always looks for <span class="inline">config.json</span> in its own folder (<span class="inline">dist</span>). Keep the two files together if you move or distribute the app.
+        </div>
+    </div>
+
+    <!-- ============ RUN FROM SOURCE ============ -->
+    <div class="card">
+        <h2>Running from Source (Developer)</h2>
+        <p>If you have Python installed, you can run the app without building:</p>
+        <div class="command-block">
+            run.bat
+        </div>
+        <p>Or directly:</p>
+        <div class="command-block">
+            py -3.13 app.py
+        </div>
+    </div>
+
+    <footer>
+        YepYepFlat — SQLite Query Tool &nbsp;•&nbsp; Built with Python & Tkinter
+    </footer>
+
+</div>
+</body>
+</html>
